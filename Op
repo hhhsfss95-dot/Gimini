@@ -1,0 +1,121 @@
+-- โหลด Rayfield Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- สร้าง Window หลัก
+local Window = Rayfield:CreateWindow({
+   Name = "Auto Buy Hub",
+   LoadingTitle = "กำลังโหลดสคริปต์...",
+   LoadingSubtitle = "by Assistant",
+   ConfigurationSaving = {
+      Enabled = false,
+      FolderName = nil,
+      FileName = "Config"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "noinvitelink",
+      RememberJoins = true
+   },
+   KeySystem = false -- ไม่เปิดระบบใส่ Key
+})
+
+-- สร้าง Tab สำหรับควบคุม
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+----------------------------------------------------
+-- ฟังก์ชัน 1: Auto Buy Magic Mushroom Seed
+----------------------------------------------------
+local autoBuyMushroomActive = false
+
+MainTab:CreateToggle({
+   Name = "Auto Buy Magic Mushroom Seed",
+   CurrentValue = false,
+   Flag = "AutoBuyMushroom", 
+   Callback = function(Value)
+      autoBuyMushroomActive = Value
+      
+      if autoBuyMushroomActive then
+         task.spawn(function()
+            while autoBuyMushroomActive do
+               local args = {
+                  "Magic Mushroom Seed",
+                  0
+               }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuySeedRequest"):FireServer(unpack(args))
+               task.wait(0.1)
+            end
+         end)
+      end
+   end,
+})
+
+----------------------------------------------------
+-- ฟังก์ชัน 2: Auto Buy Growth Booster
+----------------------------------------------------
+local autoBuyBoosterActive = false
+
+MainTab:CreateToggle({
+   Name = "Auto Buy Growth Booster",
+   CurrentValue = false,
+   Flag = "AutoBuyBooster", 
+   Callback = function(Value)
+      autoBuyBoosterActive = Value
+      
+      if autoBuyBoosterActive then
+         task.spawn(function()
+            while autoBuyBoosterActive do
+               local args = {
+                  "Growth Booster",
+                  0
+               }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuyBoosterRequest"):FireServer(unpack(args))
+               task.wait(0.1)
+            end
+         end)
+      end
+   end,
+})
+
+----------------------------------------------------
+-- ฟังก์ชัน 3: Auto Buy Speed Growth (เพิ่มใหม่)
+----------------------------------------------------
+local autoBuySpeedGrowthActive = false
+
+MainTab:CreateToggle({
+   Name = "Auto Buy Speed Growth",
+   CurrentValue = false,
+   Flag = "AutoBuySpeedGrowth", 
+   Callback = function(Value)
+      autoBuySpeedGrowthActive = Value
+      
+      if autoBuySpeedGrowthActive then
+         task.spawn(function()
+            while autoBuySpeedGrowthActive do
+               local args = {
+                  "Speed Growth",
+                  0
+               }
+               game:GetService("ReplicatedStorage"):WaitForChild("BuyBoosterRequest"):FireServer(unpack(args))
+               task.wait(0.1)
+            end
+         end)
+      end
+   end,
+})
+
+----------------------------------------------------
+-- แจ้งเตือนเมื่อรันสคริปต์สำเร็จ
+----------------------------------------------------
+Rayfield:Notify({
+   Title = "สคริปต์พร้อมใช้งาน!",
+   Content = "โหลดระบบ Auto Buy (3 ฟังก์ชัน) เรียบร้อยแล้ว",
+   Duration = 5,
+   Image = 4483362458,
+   Actions = {
+      Ignore = {
+         Name = "ตกลง",
+         Callback = function()
+         end
+      },
+   },
+})
